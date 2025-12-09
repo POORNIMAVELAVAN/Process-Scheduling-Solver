@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Process Scheduling Solver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <div class="id-box">
+    <div class="id-line1">
+        <span class="id-name">Poornima Devi V</span>
+        <span class="id-sep"> - </span>
+        <span class="id-regno">2313711058037</span>
+    </div>
+    <div class="id-line2">
+        III B.Sc. Computer Science
+    </div>
+</div>
+
+
+    <h1 class="title shimmer">Process Scheduling Solver</h1>
+
+    <!-- INPUT CARD -->
+    <section class="card">
+        <h2 class="card-title">Input</h2>
+
+        <div class="field">
+            <label for="algorithm">Algorithm</label>
+            <select id="algorithm">
+                <option value="fcfs">First Come First Serve (FCFS)</option>
+                <option value="sjf">Shortest Job First, SJF (non-preemptive)</option>
+                <option value="srtf">Shortest Remaining Time First, SRTF</option>
+                <option value="rr">Round-Robin, RR</option>
+                <option value="priority-non">Priority (non-preemptive)</option>
+                <option value="priority-pre">Priority (preemptive)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="arrival">Arrival Times</label>
+            <input id="arrival" type="text" placeholder="e.g. 2 4 6 8 1">
+            <p class="hint">Enter space-separated arrival times.</p>
+        </div>
+
+        <div class="field">
+            <label for="burst">Burst Times</label>
+            <input id="burst" type="text" placeholder="e.g. 21 3 6 87 1">
+            <p class="hint">Enter space-separated burst times (same count as arrivals).</p>
+        </div>
+
+        <div class="field extra-field" id="quantum-field">
+            <label for="quantum">Time Quantum (Round Robin)</label>
+            <input id="quantum" type="number" min="1" placeholder="e.g. 3">
+        </div>
+
+        <div class="field extra-field" id="priority-field">
+            <label for="priorities">Priorities</label>
+            <input id="priorities" type="text" placeholder="e.g. 1 3 2 4 5">
+            <p class="hint">Lower # = higher priority.</p>
+        </div>
+
+        <button id="solveBtn">Solve</button>
+        <p id="error" class="error"></p>
+    </section>
+
+    <!-- OUTPUT CARD -->
+    <section class="card" id="output-card" style="display:none;">
+        <h2 class="card-title">Output</h2>
+
+        <div class="sub-title-row">
+            <h3 class="sub-title">Gantt Chart</h3>
+            <span id="algoBadge" class="badge"></span>
+        </div>
+        <div id="gantt" class="gantt"></div>
+
+        <h3 class="sub-title">Details</h3>
+        <div class="table-wrapper">
+            <table id="resultTable">
+                <thead>
+                    <tr>
+                        <th>Job</th>
+                        <th>Arrival Time</th>
+                        <th>Burst Time</th>
+                        <th>Finish Time</th>
+                        <th>Turnaround Time</th>
+                        <th>Waiting Time</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="avg-label">Average</td>
+                        <td></td>
+                        <td id="avgTAT"></td>
+                        <td id="avgWT"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
